@@ -94,24 +94,19 @@ st.title("🐛 VisuBug - AI Visual QA Assistant")
 # How to use section
 st.header("How to Use")
 st.info("""
-• **Visual Regression**: Upload before/after screenshots to detect visual differences and misalignments
 • **Accessibility Audit**: Upload a screenshot to analyze contrast ratios and identify accessibility issues  
 • **BugSnap**: Upload a buggy screenshot to automatically detect overlaps, cropped text, and alignment problems
 """)
 
 # Module selection buttons
 st.header("Select Module")
-col1, col2, col3 = st.columns(3)
+col1, col2 = st.columns(2)
 
 with col1:
-    if st.button("🔍 Visual Regression", use_container_width=True, type="primary" if st.session_state.selected_module == "regression" else "secondary"):
-        st.session_state.selected_module = "regression"
-
-with col2:
     if st.button("♿ Accessibility Audit", use_container_width=True, type="primary" if st.session_state.selected_module == "accessibility" else "secondary"):
         st.session_state.selected_module = "accessibility"
 
-with col3:
+with col2:
     if st.button("🐞 BugSnap", use_container_width=True, type="primary" if st.session_state.selected_module == "bugsnap" else "secondary"):
         st.session_state.selected_module = "bugsnap"
 
@@ -124,31 +119,8 @@ if st.session_state.selected_module:
         reset_module_selection()
         st.rerun()
     
-    # Visual Regression Module
-    if st.session_state.selected_module == "regression":
-        st.subheader("Upload Before and After Screenshots")
-        
-        col1, col2 = st.columns(2)
-        with col1:
-            before_file = st.file_uploader("Before Screenshot", type=['png', 'jpg', 'jpeg'], key="before")
-        with col2:
-            after_file = st.file_uploader("After Screenshot", type=['png', 'jpg', 'jpeg'], key="after")
-        
-        if before_file and after_file and not st.session_state.processing:
-            if st.button("🔍 Run Visual Regression Analysis", type="primary"):
-                st.session_state.processing = True
-                with st.spinner("Analyzing visual differences..."):
-                    files = {
-                        'before': before_file.getvalue(),
-                        'after': after_file.getvalue()
-                    }
-                    result = call_backend_api("regression", files)
-                    if result:
-                        display_results(result, "regression")
-                st.session_state.processing = False
-    
     # Accessibility Module
-    elif st.session_state.selected_module == "accessibility":
+    if st.session_state.selected_module == "accessibility":
         st.subheader("Upload Screenshot for Accessibility Analysis")
         
         uploaded_file = st.file_uploader("Screenshot", type=['png', 'jpg', 'jpeg'], key="accessibility_upload")

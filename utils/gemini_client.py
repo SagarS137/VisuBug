@@ -5,6 +5,9 @@ from google.genai import types
 import asyncio
 import base64
 import io
+from dotenv import load_dotenv
+
+load_dotenv()
 
 logger = logging.getLogger(__name__)
 
@@ -84,7 +87,7 @@ class GeminiClient:
         """Synchronous dual image analysis"""
         try:
             response = self.client.models.generate_content(
-                model="gemini-2.5-flash",
+                model="gemini-2.5-flash-image-preview-nano-banana",
                 contents=[
                     types.Part.from_bytes(
                         data=image1_bytes,

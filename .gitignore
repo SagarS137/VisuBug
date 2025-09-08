@@ -1,0 +1,55 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+.eggs/
+*.log
+
+# ---- Virtual Environments ----
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# ---- VSCode ----
+.vscode/
+*.code-workspace
+
+# ---- OS Specific ----
+.DS_Store
+Thumbs.db
+
+# ---- Replit ----
+.replit
+replit.nix
+*.replit-run
+*.replit-cache/
+.replit-tools/
+.replit-env/
+
+# ---- Build / Dist ----
+build/
+dist/
+*.spec
+*.lock
+Pipfile.lock
+poetry.lock
+
+# ---- Streamlit ----
+.streamlit/secrets.toml
+.streamlit/config.toml
+
+# ---- Misc ----
+*.sqlite3
+*.db
+*.sqlite
+*.bak
+*.tmp
+*.swp
